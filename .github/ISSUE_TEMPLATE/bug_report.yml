@@ -1,0 +1,52 @@
+name: Report a bug / Raportează o problemă
+description: Something in MoodleBot does not work / Ceva nu merge în MoodleBot
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        **This page is public. Never post your AI key, Cloudflare code, Moodle login, or a picture that shows them.** Hide your name and private messages in pictures too.
+
+        **Pagina aceasta este publică. Nu publica niciodată cheia AI, codul Cloudflare, datele de autentificare Moodle sau o poză în care se văd.** Ascunde și numele tău și mesajele private din poze.
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened, and what did you expect? / Ce s-a întâmplat și ce te așteptai să se întâmple?
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: How can we make it happen again? / Cum putem repeta problema?
+      placeholder: "1. ...\n2. ..."
+    validations:
+      required: true
+  - type: input
+    id: message
+    attributes:
+      label: Exact error message, without keys / Mesajul de eroare exact, fără chei
+  - type: input
+    id: version
+    attributes:
+      label: Version (Settings → Privacy) / Versiunea (Setări → Date personale)
+      placeholder: "1.2.5"
+    validations:
+      required: true
+  - type: dropdown
+    id: host
+    attributes:
+      label: Where does the bot run? / Unde rulează botul?
+      options: [This PC / Acest PC, Cloudflare]
+    validations:
+      required: true
+  - type: input
+    id: service
+    attributes:
+      label: AI service and model / Serviciul AI și modelul
+  - type: checkboxes
+    id: safe
+    attributes:
+      label: Before you send / Înainte să trimiți
+      options:
+        - label: There are no keys, codes, logins or private messages in this report. / În acest raport nu sunt chei, coduri, date de autentificare sau mesaje private.
+          required: true

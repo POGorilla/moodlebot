@@ -1,0 +1,98 @@
+{
+  "name": "moodlebot",
+  "version": "1.2.5",
+  "private": true,
+  "license": "MIT",
+  "description": "Answers your own Moodle self-chat messages with the AI provider you choose.",
+  "type": "module",
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "start": "npm run build && electron .",
+    "typecheck": "tsc -p .",
+    "test": "node --test \"test/*.test.ts\"",
+    "test:app": "npm run build && node test/app.ts",
+    "icons": "electron scripts/make-icons.cjs",
+    "package": "npm run build && electron-builder --publish never"
+  },
+  "devDependencies": {
+    "@anthropic-ai/sdk": "1.25.0",
+    "@types/node": "26.6.12",
+    "electron": "45.8.2",
+    "electron-builder": "26.18.0",
+    "entities": "9.0.0",
+    "esbuild": "0.28.2",
+    "marked": "18.4.4",
+    "playwright-core": "1.66.1",
+    "preact": "11.3.0",
+    "typescript": "7.1.2"
+  },
+  "main": "dist/main.cjs",
+  "author": "MoodleBot contributors",
+  "build": {
+    "appId": "ro.moodlebot.app",
+    "productName": "MoodleBot",
+    "copyright": "MoodleBot contributors",
+    "files": [
+      "dist/**",
+      "package.json"
+    ],
+    "directories": {
+      "output": "release",
+      "buildResources": "assets"
+    },
+    "icon": "assets/icon.png",
+    "npmRebuild": false,
+    "electronLanguages": [
+      "en-US",
+      "en-GB",
+      "ro"
+    ],
+    "electronFuses": {
+      "runAsNode": false,
+      "enableNodeOptionsEnvironmentVariable": false,
+      "enableNodeCliInspectArguments": false,
+      "onlyLoadAppFromAsar": true,
+      "enableCookieEncryption": true
+    },
+    "win": {
+      "target": [
+        {
+          "target": "portable",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
+      "artifactName": "MoodleBot-Windows.${ext}"
+    },
+    "linux": {
+      "target": [
+        {
+          "target": "AppImage",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
+      "category": "Education",
+      "artifactName": "MoodleBot-Linux.${ext}"
+    },
+    "mac": {
+      "target": [
+        {
+          "target": "dmg",
+          "arch": [
+            "arm64",
+            "x64"
+          ]
+        }
+      ],
+      "category": "public.app-category.education",
+      "identity": "-",
+      "artifactName": "MoodleBot-Mac-${arch}.${ext}"
+    },
+    "portable": {
+      "splashImage": "assets/splash.bmp"
+    }
+  }
+}

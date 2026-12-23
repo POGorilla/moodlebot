@@ -1,0 +1,58 @@
+name: Release
+
+on:
+  push:
+    tags: ['v*']
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    uses: ./.github/workflows/tests.yml
+
+  build:
+    needs: test
+    runs-on: windows-latest
+    timeout-minutes: 30
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7
+        with:
+          node-version: 26
+          cache: npm
+      # The app compares its own version with the newest release, so the two must match.
+      - run: test "v$(node -p "require('./package.json').version")" = "$TAG"
+        env:
+          TAG: ${{ github.ref_name }}
+      - run: npm ci
+      - run: npm run package -- --win
+      - run: node test/packaged.ts release/MoodleBot-Windows.exe
+      - run: cd release && sha256sum --text MoodleBot-Windows.exe | tee SHA256SUMS.txt
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
+        with:
+          name: release
+          path: |
+            release/MoodleBot-Windows.exe
+            release/SHA256SUMS.txt
+          if-no-files-found: error
+
+  draft:
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8
+        with:
+          name: release
+          path: files
+      # A draft is visible only to people who can edit the repository, until someone publishes it.
+      - run: gh release create "$TAG" files/* --draft --verify-tag --repo "$GITHUB_REPOSITORY" --title "MoodleBot $TAG" --notes "See CHANGELOG.md for what is new."
+        env:
+          TAG: ${{ github.ref_name }}
+          GH_TOKEN: ${{ github.token }}

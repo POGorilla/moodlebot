@@ -1,0 +1,12 @@
+node_modules/
+.tools/
+dist/
+release/
+.env*
+*.log
+*.tmp
+
+# Private or only useful while the app was being designed
+.claude/
+proof/
+mockups/
